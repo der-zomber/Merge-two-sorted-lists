@@ -1,0 +1,39 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2){
+        ListNode dummy;  // temporary starter node pointer
+        ListNode* tail = &dummy; // points to the tail in the merged  sorted list
+        while(list1 != NULL && list2 != NULL){
+            if(list1->val < list2->val){
+                tail->next = list1; // attach list1 current value to the merged sorted list
+                list1 = list1->next; // move the pointer in lis1 forward
+            }
+            else{
+                tail->next = list2; // attaches list2 current value to the merged sorted lost
+                list2= list2->next; // moves the list2 pointer forward
+            }
+            tail = tail->next; // moves the tail pointer to the new last/tail node in the list
+        }
+
+        // if everything is examined and sorted in one list then moves the pointer forward in other list handling test case 3
+        if(list1 != NULL){
+            tail -> next = list1;
+        }
+        else{
+            tail -> next = list2;
+        }
+
+        return dummy.next; // since everything is starting AFTER the dummy node then we want everything after the dummy node in the merged list
+    }
+    
+};
